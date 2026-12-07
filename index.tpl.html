@@ -43,6 +43,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 body{background-color:var(--bg);color:var(--ink);
   font-family:"Instrument Sans",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
   font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -75,7 +76,8 @@ h1{margin:0;font-size:clamp(26px,3.1vw,34px);font-weight:700;letter-spacing:-.02
   transition:transform var(--d-ui) var(--e-out),box-shadow var(--d-ui) var(--e-out);
   animation:rise var(--d-ui) var(--e-out) both;animation-delay:calc(var(--i,0) * 30ms)}
 .kpi:hover{transform:translateY(-2px);box-shadow:var(--e3)}
-.kpi .n{font-size:clamp(21px,2.3vw,26px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:clamp(21px,2.3vw,26px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1,"cv05" 1}
 .kpi .u{font-size:.62em;font-weight:600;color:var(--muted);margin-left:1px}
 .kpi .l{font-size:12px;color:var(--muted);margin-top:5px}
 .spark{display:block;width:100%;height:26px;margin-top:11px;color:var(--accent);opacity:.62}
