@@ -1,0 +1,9 @@
+poa,measure,sector,resource_type,subsector,end_use,unit,capex,opex,life,drmax,cf,units,uptake,facil,lcodf_low,lcodf_medium,lcodf_high,lcodt_low,lcodt_medium,lcodt_high,capacity_low_mw,capacity_medium_mw,capacity_high_mw,energy_low_gwh,energy_medium_gwh,energy_high_gwh
+50,Home battery,Residential,Demand Flexibility,,Storage,10 kWh battery,8000,120,12,5,0.6,200000,0.15,400,,,,,,,,
+500,Home battery,Residential,Demand Flexibility,,Storage,10 kWh battery,8000,120,12,5,0.35,200000,0.15,400,,,,,,,,
+1825,Home battery,Residential,Demand Flexibility,,Storage,10 kWh battery,8000,120,12,5,0.2,200000,0.15,400,,,,,,,,
+7884,Home battery,Residential,Demand Flexibility,,Storage,10 kWh battery,8000,120,12,5,0.05,200000,0.15,400,,,,,,,,
+50,Ceiling insulation,Residential,Energy Efficiency,,Space heating,house,1500,10,25,0.6,0.5,500000,0.2,300,,,,,,,,
+500,Ceiling insulation,Residential,Energy Efficiency,,Space heating,house,1500,10,25,0.6,0.4,500000,0.2,300,,,,,,,,
+1825,Ceiling insulation,Residential,Energy Efficiency,,Space heating,house,1500,10,25,0.6,0.3,500000,0.2,300,,,,,,,,
+7884,Ceiling insulation,Residential,Energy Efficiency,,Space heating,house,1500,10,25,0.6,0.2,500000,0.2,300,,,,,,,,
