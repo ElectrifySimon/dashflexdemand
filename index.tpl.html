@@ -823,7 +823,10 @@ function renderFoot(){
   const c=F.meta;
   document.getElementById("foot").innerHTML=
     `${esc(c.citation||"")}<br>Data: <a href="https://data.csiro.au/collection/csiro:79261" target="_blank" rel="noopener">CSIRO FlexCost project data, 2026</a>.`;
-  document.getElementById("subtitle").textContent=[c.country,c.region,c.currency+" "+c.price_year].filter(Boolean).join(" \u00b7 ");
+  const lead=F.periods&&F.periods.length?F.periods[0].hours:null;
+  const mw=F.records.filter(r=>r.poa===lead).reduce((a,r)=>a+(r.cap&&r.cap[1]?r.cap[1]:0),0);
+  document.getElementById("subtitle").textContent=
+    `Homes, shops and factories in ${c.country||"this system"} can free up ${Math.round(mw).toLocaleString("en-GB")} megawatts when the grid is tight, and this page shows what each option costs.`;
 }
 
 /* ---------- background ---------- */
