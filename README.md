@@ -1,8 +1,18 @@
 # DashFlexDemand
 
-A country-level dashboard for demand-side energy resources: levelised cost of technology and of facilitation, achievable capacity and energy, across four periods of system constraint. Australia 2026 ships as the worked example.
+A country-level dashboard for demand-side energy resources, holding the levelised cost of each technology and of the facilitation it needs. Each measure carries the capacity and energy it can deliver across four periods of system constraint, and Australia 2026 ships as the worked example, with the country file as the only input. Australia 2026 ships as the worked example, and the country file is the only input, so the same shell carries another country when its measures table exists.
 
-Built on the DashDist shell: Apache ECharts, the graphite and mint token set, Bricolage Grotesque and Instrument Sans, contour background, KPI strip, tabbed views. One self-contained HTML file, no server and no network.
+Summary of what the repository holds.
+
+| Field | Value |
+|---|---|
+| What it is | Country-level dashboard of demand-side energy cost curves |
+| Worked example | Australia 2026, 128 records across four constraint periods |
+| Source data | CSIRO FlexCost tables, 2 December 2026, collection csiro:79261 |
+| Output | One self-contained HTML file with fonts, ECharts and data inlined |
+| Build | `python3 build.py` |
+| Adding a country | `make_country.py` merges a config and a measures table into a country file |
+| Server | None; no network request at runtime |
 
 ## Files
 
@@ -19,13 +29,13 @@ Built on the DashDist shell: Apache ECharts, the graphite and mint token set, Br
 | `dashflexdemand-data.csv` | The same 128 records flattened. |
 | `csiro-flexcost-tables_2026-12-02.xlsx` | CSIRO's workbook, for tracing every number. |
 
-## Build
+## Local build
 
 ```
 python3 build.py            # writes build/index.html
 ```
 
-## Add a country
+## Adding a country
 
 1. Copy `countries/template.config.json`, fill the metadata, the periods, the reference costs.
 2. Fill a measures table, starting from `starter-measures.csv` if the measure list suits.
@@ -34,7 +44,7 @@ python3 build.py            # writes build/index.html
 
 Rows carry either published levelised costs or physical inputs (capex, life, demand reduction, coincidence factor, units, uptake, facilitation). Rows without published costs are calculated in the page.
 
-## The arithmetic
+## Method
 
 ```
 CRF      = r(1+r)^n / ((1+r)^n - 1)
@@ -45,12 +55,16 @@ Capacity = drmax x units x uptake / 1000      MW
 Energy   = ACE x units x uptake / 1e6         GWh per year
 ```
 
-## Checks
+## Verification
 
 `selftest.py` asserts the Australian headline figures against the report: 14,779 MW total, 14,212 MW below the price cap, 8,216 MW below average supply, 8,501 GWh below $0.30 per kWh. Twelve checks, all passing.
 
-## Sources
+## Data sources
 
 CSIRO Data Access Portal, FlexCost project data, collection csiro:79261, `FlexCost2026FinalTables_20261202.xlsx`, 2 December 2026.
 
 Aryai V, Dunstan C, Poruschi L, Sethuvenkatraman S, Graham P, Lawry K, Clarke T, Whitelaw C, Goldsworthy M, Mediwaththe C (2026). FlexCost: Estimating costs and potential of Australia's demand-side resources. First edition. CSIRO, Australia.
+
+## Licence
+
+The code in this repository is MIT licensed; see LICENSE. Third-party data republished here remains subject to the terms of its original publisher, and those terms, not the MIT licence, govern its reuse.
